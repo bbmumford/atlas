@@ -8,13 +8,6 @@ import (
 	"strings"
 )
 
-// Deprecated: Region is replaced by PlatformInfo.Region().
-// Use host.Detect().Region() or inject PlatformInfo via config.
-// Kept for backward compatibility — calls Detect().Region() internally.
-func Region() string {
-	return Detect().Region()
-}
-
 // regionMap maps provider-specific region codes (AWS, GCP) to Fly.io-style
 // 3-letter IATA codes. Fly.io regions pass through unchanged since they are
 // already in the target format.
